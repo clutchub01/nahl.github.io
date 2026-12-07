@@ -1,663 +1,582 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudySpark — Survey Full</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FDF9F0">
+  <meta name="robots" content="noindex">
+  <title>Nahl – Pioneer Hive Feedback</title>
+  <link rel="icon" href="/favicon.png" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FBF8F3;
+      --paper: #FDF9F0;
+      --paper-2: #F6EFE0;
       --card: #FFFFFF;
-      --orange: #FF7A1A;
-      --accent: #FFB020;
-      --text: #17140F;
-      --muted: #6B6657;
-      --border: rgba(20, 16, 10, .08);
+      --ink: #16131A;
+      --ink-2: #4F4840;
+      --muted: #6F6557;
+      --line: #E8DFCD;
+      --line-2: #D8CCB4;
+      --amber: #F2600C;
+      --amber-press: #E05A09;
+      --amber-text: #B54E07;
+      --honey: #FFC44D;
+      --honey-soft: #FFF1D6;
+      --leaf: #0B7A43;
+      --danger: #B42318;
+      --font-display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+      --font-body: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif;
+      --r-sm: 10px; --r-md: 14px; --r-lg: 22px; --r-xl: 30px;
+      --shadow-card: 0 1px 2px rgba(22,19,26,.05), 0 14px 34px -18px rgba(22,19,26,.28);
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --ease-out: cubic-bezier(.16,1,.3,1);
+      --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23F2600C' stroke-opacity='.26' stroke-width='1'/%3E%3C/svg%3E");
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
+    }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    fieldset { border: 0; min-inline-size: 0; }
+    ::selection { background: var(--honey); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+    p { text-wrap: pretty; }
+
+    /* ambient hero glow + hexes */
+    .glow {
+      position: absolute; inset: 0 0 auto 0; height: 560px; pointer-events: none; z-index: 0;
+      background: radial-gradient(56% 60% at 80% 20%, rgba(255,196,77,.42), transparent 70%);
+    }
+    .hexes {
+      position: absolute; top: 0; right: 0; width: 70%; height: 520px; z-index: 0; pointer-events: none;
+      background-image: var(--hex); background-size: 56px 100px;
+      -webkit-mask-image: radial-gradient(60% 70% at 80% 30%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(60% 70% at 80% 30%, #000 20%, transparent 75%);
+    }
+    .page { position: relative; }
+    .wrap { position: relative; z-index: 1; width: 100%; max-width: 680px; margin-inline: auto; padding-inline: 22px; }
+
+    /* header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; max-width: 1180px; margin-inline: auto; padding-inline: 22px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -.03em;
+      color: inherit; text-decoration: none;
+    }
+    .brand img {
+      width: 36px; height: 36px; border-radius: 11px;
+      outline: 1px solid rgba(22,19,26,.1); outline-offset: -1px;
+    }
+    .beta {
+      font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+      color: var(--amber-text); background: var(--honey-soft); border: 1px solid #F6DFB4;
+      padding: 2px 7px 3px; border-radius: 6px;
+    }
+    .scroll-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 80; pointer-events: none; }
+    .scroll-progress span {
+      display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--honey), var(--amber));
+      transition: transform .4s var(--ease);
     }
 
-    /* ambient background */
-    .bg-glow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 15% -5%, rgba(255, 122, 26, .10), transparent 40%),
-        radial-gradient(circle at 100% 10%, rgba(255, 176, 32, .08), transparent 35%),
-        radial-gradient(circle at 50% 100%, rgba(255, 122, 26, .06), transparent 40%);
+    /* intro */
+    .intro { padding: clamp(36px, 6vw, 64px) 0 28px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 14px; font-weight: 500; color: var(--ink-2); margin-bottom: 20px;
     }
-
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      z-index: 0;
-      opacity: .5;
+    .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); flex-shrink: 0; }
+    .pulse::after {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      border: 1px solid var(--leaf); opacity: .35; animation: livePulse 2.8s var(--ease-out) infinite;
     }
-
-    .blob-a {
-      width: 420px;
-      height: 420px;
-      top: -180px;
-      left: -160px;
-      background: radial-gradient(circle, rgba(255, 122, 26, .25), transparent 70%);
+    @keyframes livePulse {
+      0% { transform: scale(.85); opacity: .5; }
+      70%, 100% { transform: scale(1.7); opacity: 0; }
     }
+    h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.032em; text-wrap: balance; }
+    h1 { font-size: clamp(34px, 8vw, 52px); line-height: 1.02; margin-bottom: 18px; }
+    h1 .lead { display: block; font-size: .62em; line-height: 1.1; letter-spacing: -.022em; color: var(--ink-2); }
+    h1 .main { display: block; letter-spacing: -.042em; }
+    .lede { font-size: 17.5px; color: var(--ink-2); max-width: 52ch; }
+    .meta { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
-    .blob-b {
-      width: 480px;
-      height: 480px;
-      bottom: -220px;
-      right: -180px;
-      background: radial-gradient(circle, rgba(255, 176, 32, .20), transparent 70%);
+    /* progress */
+    .progress-wrap { margin: 8px 0 18px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+    .progress-top b { font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: 15px; letter-spacing: -.01em; }
+    .progress { height: 6px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--honey), var(--amber)); border-radius: 10px; transition: width .45s var(--ease-out); }
+
+    /* form card */
+    .form-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl);
+      padding: clamp(22px, 4vw, 36px); box-shadow: var(--shadow-card); margin-bottom: 40px;
     }
+    .step { display: none; }
+    .step.active { display: block; animation: enter .45s var(--ease) both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .step-head { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .step-tag {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 14px; font-weight: 600; color: var(--amber-text); margin-bottom: 8px;
     }
+    .step-tag::before { content: ''; width: 9px; height: 9px; border-radius: 2px; background: var(--amber); transform: rotate(45deg); }
+    h2 { font-size: clamp(26px, 4vw, 32px); line-height: 1.05; margin-bottom: 6px; }
+    .hint { font-size: 15px; color: var(--muted); }
 
-    /* ---------- HERO ---------- */
-    .hero {
-      padding: 88px 0 40px;
-      text-align: center;
+    .q { margin-bottom: 26px; }
+    .q:last-child { margin-bottom: 8px; }
+    .q .title, .q > label.title {
+      display: block; font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: 11px; padding: 0;
     }
+    .opt { font-weight: 500; color: var(--muted); font-size: 13.5px; }
+    .req { color: var(--amber-text); font-weight: 700; }
 
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: .01em;
-      color: var(--text);
-      margin-bottom: 56px;
-      opacity: 0;
-      animation: fadeUp .7s ease forwards;
+    /* radio cards */
+    .choices { display: flex; flex-direction: column; gap: 8px; }
+    .choice, .scale label { position: relative; }
+    .choice input, .scale input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choice span {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 15px; min-height: 48px;
+      background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px;
+      font-size: 15.5px; font-weight: 500; color: var(--ink-2); cursor: pointer;
+      transition: border-color .16s var(--ease), background-color .16s var(--ease), box-shadow .16s var(--ease);
     }
-
-    .logo-mark {
-      width: 22px;
-      height: 22px;
-      display: block;
+    .choice span::before {
+      content: ''; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+      border: 1.5px solid var(--line-2); background: #fff;
+      transition: border-color .16s var(--ease), box-shadow .16s var(--ease), background-color .16s var(--ease);
     }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px 7px 12px;
-      border-radius: 100px;
-      background: rgba(255, 122, 26, .08);
-      border: 1px solid rgba(255, 122, 26, .18);
-      color: var(--orange);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      opacity: 0;
-      animation: fadeUp .7s ease .05s forwards;
+    .choice:hover span { border-color: var(--amber); }
+    .choice input:checked + span {
+      background: var(--honey-soft); border-color: var(--amber); color: var(--ink);
     }
-
-    .badge svg {
-      width: 14px;
-      height: 14px;
+    .choice input:checked + span::before {
+      border-color: var(--amber); background: var(--amber); box-shadow: inset 0 0 0 3.5px #fff;
     }
+    .choice input:focus-visible + span,
+    .scale input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 3px; }
 
-    h1 {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      font-size: clamp(34px, 6vw, 58px);
-      max-width: 760px;
-      margin: 0 auto;
+    /* number scales */
+    .scale { display: grid; gap: 8px; grid-template-columns: repeat(5, 1fr); }
+    .scale span {
+      display: flex; align-items: center; justify-content: center; min-height: 48px;
+      background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px;
+      font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--ink-2); cursor: pointer;
+      transition: border-color .16s var(--ease), background-color .16s var(--ease), transform .16s var(--ease);
     }
+    .scale label:hover span { border-color: var(--amber); }
+    .scale label:active span { transform: scale(.96); }
+    .scale input:checked + span { background: var(--amber); border-color: var(--amber); color: var(--ink); box-shadow: 0 12px 24px -14px rgba(242,96,12,.75); }
+    .scale-ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
 
-    h1 span {
-      display: block;
-      opacity: 0;
-      animation: fadeUp .7s ease forwards;
+    /* text fields */
+    textarea, input[type=text] {
+      width: 100%; background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px;
+      padding: 13px 15px; font-size: 16px; color: var(--ink);
+      transition: border-color .16s var(--ease), background-color .16s var(--ease), box-shadow .16s var(--ease);
     }
-
-    h1 span:nth-child(1) {
-      animation-delay: .1s;
+    textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
+    textarea::placeholder, input::placeholder { color: #796E5F; }
+    textarea:focus, input[type=text]:focus {
+      outline: none; background: #fff; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(242,96,12,.16);
     }
+    .row2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .row2 label { display: block; font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 7px; }
+    @media (min-width: 560px) { .row2 { grid-template-columns: 1fr 1fr; } }
 
-    h1 span:nth-child(2) {
-      animation-delay: .18s;
-    }
+    /* validation */
+    .error { display: none; margin-top: 9px; font-size: 14px; font-weight: 500; color: var(--danger); }
+    .q.invalid .error { display: block; }
+    .q.invalid .choice span, .q.invalid .scale span { border-color: var(--danger); }
 
-    h1 span.grad {
-      background: linear-gradient(100deg, var(--orange), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .subhead {
-      margin: 24px auto 0;
-      max-width: 480px;
-      color: var(--muted);
-      font-size: 16.5px;
-      line-height: 1.6;
-      opacity: 0;
-      animation: fadeUp .7s ease .26s forwards;
-    }
-
-    /* ---------- HIGHLIGHT CARD ---------- */
-    .card {
-      margin: 48px auto 0;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 36px 32px;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(255, 122, 26, .10), 0 2px 10px rgba(20, 16, 10, .03);
-      opacity: 0;
-      animation: fadeUp .7s ease .34s forwards;
-    }
-
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 18px;
-      background: linear-gradient(140deg, var(--orange), var(--accent));
-      box-shadow: 0 10px 24px rgba(255, 122, 26, .30);
-    }
-
-    .card-icon svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .card h3 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-      max-width: 380px;
-      margin: 0 auto;
-    }
-
-    .cta-row {
-      margin-top: 26px;
-    }
-
+    /* nav buttons */
+    .nav-btns { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
     .btn {
-      appearance: none;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
-      font-size: 15.5px;
-      color: #fff;
-      padding: 15px 30px;
-      border-radius: 100px;
-      background: linear-gradient(100deg, var(--orange), var(--accent));
-      box-shadow: 0 14px 30px rgba(255, 122, 26, .30);
-      transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 13px 24px; border-radius: var(--r-md);
+      font-family: var(--font-body); font-weight: 600; font-size: 15.5px; line-height: 1;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: background-color .16s var(--ease), border-color .16s var(--ease), transform .16s var(--ease), box-shadow .16s var(--ease);
     }
+    .btn:active { transform: scale(.96); }
+    .btn-primary { background: var(--amber); color: var(--ink); margin-left: auto; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 12px 24px -12px rgba(242,96,12,.75); }
+    .btn-primary:hover { background: var(--amber-press); transform: translateY(-1px); box-shadow: 0 2px 0 rgba(0,0,0,.04), 0 18px 30px -14px rgba(242,96,12,.8); }
+    .btn-ghost { color: var(--ink); border-color: var(--line-2); background: transparent; }
+    .btn-ghost:hover { background: var(--paper-2); }
+    .btn:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+    .submit-error { display: none; margin-top: 14px; font-size: 14.5px; font-weight: 500; color: var(--danger); text-align: right; }
 
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 38px rgba(255, 122, 26, .38);
+    /* success */
+    .done { display: none; text-align: center; padding: 28px 8px 20px; }
+    .done .tick {
+      width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center; background: var(--amber);
+      box-shadow: 0 16px 28px -14px rgba(242,96,12,.8); transform: rotate(-4deg);
     }
+    .done h2 { margin-bottom: 10px; }
+    .done p { color: var(--ink-2); max-width: 40ch; margin-inline: auto; }
 
-    .btn:active {
-      transform: translateY(-1px);
+    footer { border-top: 1px solid var(--line); padding: 28px 0 34px; text-align: center; font-size: 13.5px; color: var(--muted); background: var(--paper); }
+
+    @media (max-width: 480px) {
+      .beta { display: none; }
+      .scale { gap: 6px; }
+      .btn { padding: 13px 18px; }
     }
-
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      transition: transform .3s ease;
-    }
-
-    .btn:hover svg {
-      transform: translateX(3px);
-    }
-
-    .fine-print {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-      letter-spacing: .01em;
-    }
-
-    /* form state */
-    .form-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 26px;
-      max-width: 400px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .form-row input {
-      flex: 1;
-      min-width: 0;
-      padding: 14px 18px;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-family: 'Inter', sans-serif;
-      font-size: 14.5px;
-      color: var(--text);
-      outline: none;
-      transition: border-color .25s ease, box-shadow .25s ease;
-    }
-
-    .form-row input:focus {
-      border-color: var(--orange);
-      box-shadow: 0 0 0 4px rgba(255, 122, 26, .12);
-    }
-
-    .form-row .btn {
-      flex-shrink: 0;
-      padding: 14px 24px;
-    }
-
-    .success-msg {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--orange);
-      font-weight: 600;
-      font-size: 14.5px;
-      margin-top: 22px;
-    }
-
-    .success-msg svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* ---------- BENEFITS ---------- */
-    .benefits {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin: 72px 0 8px;
-    }
-
-    .bcard {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 20px;
-      text-align: left;
-      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-      opacity: 0;
-      animation: fadeUp .6s ease forwards;
-    }
-
-    .bcard:nth-child(1) {
-      animation-delay: .40s;
-    }
-
-    .bcard:nth-child(2) {
-      animation-delay: .46s;
-    }
-
-    .bcard:nth-child(3) {
-      animation-delay: .52s;
-    }
-
-    .bcard:nth-child(4) {
-      animation-delay: .58s;
-    }
-
-    .bcard:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(20, 16, 10, .08);
-      border-color: rgba(255, 122, 26, .25);
-    }
-
-    .bcard .emoji {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(255, 122, 26, .08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      margin-bottom: 14px;
-    }
-
-    .bcard h4 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .bcard p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* ---------- SOCIAL PROOF ---------- */
-    .social {
-      text-align: center;
-      margin: 56px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      opacity: 0;
-      animation: fadeUp .7s ease .64s forwards;
-    }
-
-    .avatars {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .avatars span {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid var(--bg);
-      margin-left: -8px;
-      display: inline-block;
-      background: linear-gradient(135deg, var(--orange), var(--accent));
-    }
-
-    .avatars span:first-child {
-      margin-left: 0;
-    }
-
-    /* ---------- FOOTER ---------- */
-    footer {
-      text-align: center;
-      padding: 64px 0 48px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer .heart {
-      color: var(--orange);
-    }
-
-    @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    h1 span,
-    .badge,
-    .subhead,
-    .card,
-    .bcard,
-    .social,
-    .logo {
-      transform: translateY(20px);
-    }
-
-    @media (max-width: 720px) {
-      .benefits {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero {
-        padding-top: 64px;
-      }
-
-      .card {
-        padding: 30px 24px 28px;
-      }
-
-      .form-row {
-        flex-direction: column;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
-
-      h1 span,
-      .badge,
-      .subhead,
-      .card,
-      .bcard,
-      .social,
-      .logo {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--orange);
-      outline-offset: 3px;
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     }
   </style>
 </head>
-
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span id="topBar"></span></div>
 
-  <div class="bg-glow"></div>
-  <div class="blob blob-a"></div>
-  <div class="blob blob-b"></div>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="/">
+        <img src="nahl-mark.jpg" alt="" width="512" height="512">
+        Nahl
+        <span class="beta">beta</span>
+      </a>
+    </nav>
+  </header>
 
-  <div class="wrap">
+  <div class="page">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hexes" aria-hidden="true"></div>
 
-    <div class="hero">
-      <div class="logo">
-        <svg class="logo-mark" viewBox="0 0 24 24" fill="none">
-          <path d="M13 2 L4 14 H11 L10 22 L20 9 H13 L13 2Z" fill="#FF7A1A" />
-        </svg>
-        StudySpark
+    <main class="wrap">
+      <section class="intro">
+        <p class="status"><span class="pulse" aria-hidden="true"></span>Pioneer Hive feedback</p>
+        <h1><span class="lead">Tell us the truth.</span><span class="main">How's Nahl treating you?</span></h1>
+        <p class="lede">You're one of our Pioneer Hive members, so what you say shapes what we build before launch. Short answers are welcome.</p>
+        <p class="meta">About 3 minutes · Anonymous · Only the starred questions are required</p>
+      </section>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-top"><b id="stepName"></b><span id="stepCount"></span></div>
+        <div class="progress" role="progressbar" aria-label="Survey progress" aria-valuemin="0" aria-valuemax="100" id="progress"><div class="bar" id="bar"></div></div>
       </div>
 
-      <div class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-          stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        Survey full
-      </div>
+      <form class="form-card" id="survey" novalidate>
 
-      <h1>
-        <span>We've received</span>
-        <span class="grad">all the responses we needed</span>
-      </h1>
+        <!-- STEP 1 -->
+        <div class="step active" data-name="Getting started">
+          <div class="step-head">
+            <span class="step-tag">Step 1</span>
+            <h2>Getting started</h2>
+            <p class="hint">Let's begin with the first impression.</p>
+          </div>
 
-      <p class="subhead">Thank you for helping us validate StudySpark. Our research has reached its response limit —
-        we're now turning those insights into the best AI study companion we can build.</p>
+          <fieldset class="q" data-required>
+            <legend class="title">Did you download and install Nahl without any trouble? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="install" value="Yes, no trouble"><span>Yes, no trouble</span></label>
+              <label class="choice"><input type="radio" name="install" value="Yes, but with some difficulty"><span>Yes, but with some difficulty</span></label>
+              <label class="choice"><input type="radio" name="install" value="No, I couldn't install it"><span>No, I couldn't install it</span></label>
+              <label class="choice"><input type="radio" name="install" value="I haven't tried yet"><span>I haven't tried it yet</span></label>
+            </div>
+            <p class="error" role="alert">Please choose an option.</p>
+          </fieldset>
 
-      <div class="card" id="waitlistCard">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path
-              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-            </path>
-          </svg>
-        </div>
-        <h3>Your interest means a lot</h3>
-        <p>Although the survey is closed, you can still become one of our earliest supporters. Join the waitlist and be
-          among the first students to try StudySpark.</p>
+          <div class="q">
+            <label class="title" for="install_issue">If you had trouble or haven't tried it yet, what got in the way? <span class="opt">(optional)</span></label>
+            <textarea id="install_issue" name="install_issue" placeholder="e.g. the link didn't open, I didn't see the opt-in button…"></textarea>
+          </div>
 
-        <form class="form-row" id="waitlistForm" style="display:none;">
-          <input type="email" id="emailInput" placeholder="you@school.edu" required aria-label="Email address">
-          <button type="submit" class="btn">Join</button>
-        </form>
-
-        <div class="cta-row" id="ctaRow">
-          <button class="btn" id="showFormBtn">
-            Join the waitlist
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
+          <fieldset class="q" data-required>
+            <legend class="title">How clear and easy was signing up or getting started? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="scale">
+              <label><input type="radio" name="signup" value="1"><span>1</span></label>
+              <label><input type="radio" name="signup" value="2"><span>2</span></label>
+              <label><input type="radio" name="signup" value="3"><span>3</span></label>
+              <label><input type="radio" name="signup" value="4"><span>4</span></label>
+              <label><input type="radio" name="signup" value="5"><span>5</span></label>
+            </div>
+            <div class="scale-ends"><span>Very confusing</span><span>Very easy</span></div>
+            <p class="error" role="alert">Please pick a rating.</p>
+          </fieldset>
         </div>
 
-        <div class="success-msg" id="successMsg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-            stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-          You're on the list — we'll be in touch.
+        <!-- STEP 2 -->
+        <div class="step" data-name="Using the app">
+          <div class="step-head">
+            <span class="step-tag">Step 2</span>
+            <h2>Using the app</h2>
+            <p class="hint">Tell us what worked and what didn't.</p>
+          </div>
+
+          <fieldset class="q" data-required>
+            <legend class="title">Have you run into any bugs, crashes or slow screens? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="bugs" value="No problems"><span>No, everything worked well</span></label>
+              <label class="choice"><input type="radio" name="bugs" value="Minor issues"><span>Yes, minor issues</span></label>
+              <label class="choice"><input type="radio" name="bugs" value="Major issues"><span>Yes, major issues or crashes</span></label>
+            </div>
+            <p class="error" role="alert">Please choose an option.</p>
+          </fieldset>
+
+          <div class="q">
+            <label class="title" for="bug_details">What happened, and what were you doing when it happened? <span class="opt">(optional)</span></label>
+            <textarea id="bug_details" name="bug_details" placeholder="Which screen, what you tapped, what went wrong…"></textarea>
+          </div>
+
+          <div class="q">
+            <label class="title" for="confusion">Was there a point where you felt confused or didn't know what to do next? <span class="opt">(optional)</span></label>
+            <textarea id="confusion" name="confusion"></textarea>
+          </div>
+
+          <div class="q">
+            <label class="title" for="favorite">Which feature or part of Nahl do you use or like the most? <span class="opt">(optional)</span></label>
+            <textarea id="favorite" name="favorite"></textarea>
+          </div>
+
+          <div class="q">
+            <label class="title" for="frustrating">Is anything unnecessary, hard to use or frustrating? <span class="opt">(optional)</span></label>
+            <textarea id="frustrating" name="frustrating"></textarea>
+          </div>
         </div>
 
-        <p class="fine-print" id="finePrint">No spam · Early access · Unsubscribe anytime</p>
-      </div>
+        <!-- STEP 3 -->
+        <div class="step" data-name="Your suggestions">
+          <div class="step-head">
+            <span class="step-tag">Step 3</span>
+            <h2>Your suggestions</h2>
+            <p class="hint">This is the part we read first.</p>
+          </div>
 
-      <div class="benefits">
-        <div class="bcard">
-          <div class="emoji">🚀</div>
-          <h4>Early beta</h4>
-          <p>Get access before launch, ahead of everyone else.</p>
-        </div>
-        <div class="bcard">
-          <div class="emoji">🔔</div>
-          <h4>Launch updates</h4>
-          <p>Know the moment new features go live.</p>
-        </div>
-        <div class="bcard">
-          <div class="emoji">🎁</div>
-          <h4>Founder rewards</h4>
-          <p>Exclusive perks reserved for early supporters.</p>
-        </div>
-        <div class="bcard">
-          <div class="emoji">💬</div>
-          <h4>Shape StudySpark</h4>
-          <p>Your feedback directly influences what we build next.</p>
-        </div>
-      </div>
+          <div class="q">
+            <label class="title" for="wish">What's one thing you wish Nahl did that it doesn't do yet? <span class="opt">(optional)</span></label>
+            <textarea id="wish" name="wish"></textarea>
+          </div>
 
-      <div class="social">
-        <div class="avatars">
-          <span></span><span></span><span></span><span></span><span></span>
+          <div class="q">
+            <label class="title" for="change">If you could change one thing before the public launch, what would it be? <span class="opt">(optional)</span></label>
+            <textarea id="change" name="change"></textarea>
+          </div>
+
+          <fieldset class="q" data-required>
+            <legend class="title">Do the design, layout and wording feel clear and easy to read? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="scale">
+              <label><input type="radio" name="design" value="1"><span>1</span></label>
+              <label><input type="radio" name="design" value="2"><span>2</span></label>
+              <label><input type="radio" name="design" value="3"><span>3</span></label>
+              <label><input type="radio" name="design" value="4"><span>4</span></label>
+              <label><input type="radio" name="design" value="5"><span>5</span></label>
+            </div>
+            <div class="scale-ends"><span>Hard to read</span><span>Very clear</span></div>
+            <p class="error" role="alert">Please pick a rating.</p>
+          </fieldset>
         </div>
-        Building StudySpark with students across Nigeria.
-      </div>
-    </div>
+
+        <!-- STEP 4 -->
+        <div class="step" data-name="Your device">
+          <div class="step-head">
+            <span class="step-tag">Step 4</span>
+            <h2>About your device</h2>
+            <p class="hint">This helps us track down issues that only happen on certain phones.</p>
+          </div>
+
+          <div class="q">
+            <div class="row2">
+              <div>
+                <label for="phone_model">Phone model <span class="opt">(optional)</span></label>
+                <input type="text" id="phone_model" name="phone_model" placeholder="e.g. Tecno Spark 10">
+              </div>
+              <div>
+                <label for="android_version">Android version <span class="opt">(optional)</span></label>
+                <input type="text" id="android_version" name="android_version" placeholder="e.g. Android 13">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step" data-name="Overall">
+          <div class="step-head">
+            <span class="step-tag">Step 5</span>
+            <h2>Overall</h2>
+            <p class="hint">Almost done.</p>
+          </div>
+
+          <fieldset class="q" data-required>
+            <legend class="title">How likely are you to recommend Nahl to a friend? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="scale" id="npsScale"></div>
+            <div class="scale-ends"><span>Not likely</span><span>Very likely</span></div>
+            <p class="error" role="alert">Please pick a score.</p>
+          </fieldset>
+
+          <div class="q">
+            <label class="title" for="nps_reason">Why did you give that score? <span class="opt">(optional)</span></label>
+            <textarea id="nps_reason" name="nps_reason"></textarea>
+          </div>
+
+          <div class="q">
+            <label class="title" for="other">Anything else you'd like to tell us? <span class="opt">(optional)</span></label>
+            <textarea id="other" name="other"></textarea>
+          </div>
+        </div>
+
+        <div class="nav-btns" id="navBtns">
+          <button type="button" class="btn btn-ghost" id="backBtn" style="display:none">Back</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+        </div>
+        <p class="submit-error" id="submitError" role="alert">That did not send. Check your connection and try again.</p>
+
+        <div class="done" id="done" tabindex="-1">
+          <div class="tick" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#16131A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h2>Got it, thank you.</h2>
+          <p>Your feedback is in. We read every response, and it will shape what Nahl becomes before launch.</p>
+        </div>
+      </form>
+    </main>
 
     <footer>
-      Built with <span class="heart">❤</span> by Lunnovate — making studying less stressful.
+      <div class="wrap">© 2026 Nahl. Built by Lunnovate.</div>
     </footer>
-
   </div>
-  <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbw-hhD0sFno42H6-4UpJg-Bc_vnNwC25r4TZ3Tj6Oc8QBBHOAb0zx4cAd6McGzyhWKv/exec';
 
-    const showFormBtn = document.getElementById("showFormBtn");
-    const ctaRow = document.getElementById("ctaRow");
-    const waitlistForm = document.getElementById("waitlistForm");
-    const successMsg = document.getElementById("successMsg");
-    const finePrint = document.getElementById("finePrint");
-    const emailInput = document.getElementById("emailInput");
+<script>
+  // Use the same Apps Script web app URL as your Nahl site (after adding the 'nahl_feedback' branch).
+  var API_URL = 'https://script.google.com/macros/s/AKfycbx86KyLoHXqgHCuZLc1ecufKPRwyAD09BMpGV3nwSvNl-pxaaZeOI8lHNaqx2iwohY74w/exec';
 
-    // Show email form
-    showFormBtn.addEventListener("click", () => {
-      ctaRow.style.display = "none";
-      waitlistForm.style.display = "flex";
-      emailInput.focus();
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var form = document.getElementById('survey');
+  var nextBtn = document.getElementById('nextBtn');
+  var backBtn = document.getElementById('backBtn');
+  var bar = document.getElementById('bar');
+  var topBar = document.getElementById('topBar');
+  var progress = document.getElementById('progress');
+  var stepName = document.getElementById('stepName');
+  var stepCount = document.getElementById('stepCount');
+  var done = document.getElementById('done');
+  var navBtns = document.getElementById('navBtns');
+  var submitError = document.getElementById('submitError');
+  var current = 0;
+
+  // build the 1–10 recommend scale
+  var nps = document.getElementById('npsScale');
+  nps.style.gridTemplateColumns = 'repeat(5, 1fr)';
+  for (var i = 1; i <= 10; i++) {
+    nps.insertAdjacentHTML('beforeend', '<label><input type="radio" name="nps" value="' + i + '"><span>' + i + '</span></label>');
+  }
+
+  function render() {
+    steps.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+    var pct = ((current + 1) / steps.length) * 100;
+    bar.style.width = pct + '%';
+    topBar.style.transform = 'scaleX(' + (pct / 100) + ')';
+    progress.setAttribute('aria-valuenow', Math.round(pct));
+    stepName.textContent = steps[current].getAttribute('data-name');
+    stepCount.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+    backBtn.style.display = current === 0 ? 'none' : 'inline-flex';
+    nextBtn.textContent = current === steps.length - 1 ? 'Submit feedback' : 'Next';
+    submitError.style.display = 'none';
+  }
+
+  function scrollToForm() {
+    var top = document.getElementById('progressWrap').getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  function validate() {
+    var firstBad = null;
+    steps[current].querySelectorAll('.q[data-required]').forEach(function (q) {
+      var filled = q.querySelector('input:checked');
+      q.classList.toggle('invalid', !filled);
+      if (!filled && !firstBad) firstBad = q;
     });
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var first = firstBad.querySelector('input');
+      if (first) first.focus({ preventScroll: true });
+    }
+    return !firstBad;
+  }
 
-    // Submit waitlist
-    waitlistForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
+  form.addEventListener('change', function (e) {
+    var q = e.target.closest('.q');
+    if (q) q.classList.remove('invalid');
+  });
 
-      const email = emailInput.value.trim();
+  backBtn.addEventListener('click', function () { current--; render(); scrollToForm(); });
 
-      if (!email) {
-        emailInput.focus();
-        return;
-      }
+  nextBtn.addEventListener('click', function () {
+    if (!validate()) return;
+    if (current < steps.length - 1) { current++; render(); scrollToForm(); return; }
+    submit();
+  });
 
-      const submitBtn = waitlistForm.querySelector('button[type="submit"]');
+  function collect() {
+    var out = {};
+    new FormData(form).forEach(function (v, k) { out[k] = typeof v === 'string' ? v.trim() : v; });
+    return out;
+  }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Joining...";
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify({
-            type: "waitlist",
-            email
-          })
-        });
+  function submit() {
+    nextBtn.disabled = true;
+    backBtn.disabled = true;
+    nextBtn.textContent = 'Sending…';
+    submitError.style.display = 'none';
 
-        const data = await response.json();
+    var payload = collect();
+    payload.type = 'nahl_feedback';
+    payload.submittedAt = new Date().toISOString();
 
-        if (data.result === "error") {
-          throw new Error(data.message);
-        }
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.result === 'error') throw new Error(data.message || 'Backend error');
+        steps.forEach(function (s) { s.classList.remove('active'); });
+        navBtns.style.display = 'none';
+        document.getElementById('progressWrap').style.display = 'none';
+        topBar.style.transform = 'scaleX(1)';
+        done.style.display = 'block';
+        done.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(function (err) {
+        console.error('Feedback error:', err);
+        nextBtn.disabled = false;
+        backBtn.disabled = false;
+        nextBtn.textContent = 'Submit feedback';
+        submitError.style.display = 'block';
+      });
+  }
 
-        waitlistForm.style.display = "none";
-        finePrint.style.display = "none";
-        successMsg.style.display = "flex";
-
-      } catch (err) {
-        console.error(err);
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Join Waitlist";
-
-        alert("Something went wrong. Please try again.");
-      }
-    });</script>
-
+  render();
+</script>
 </body>
-
 </html>
