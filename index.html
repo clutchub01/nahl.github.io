@@ -7,58 +7,58 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#FDF9F0">
   <title>Nahl – AI Study App for University Students | Flashcards &amp; Mock Tests</title>
-<meta name="description" content="Study smarter with Nahl, an AI-powered study companion for university students. Turn lecture PDFs into flashcards, practise with mock tests and build consistent study habits.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="author" content="Nahl">
-<meta property="og:site_name" content="Nahl">
-<meta property="og:locale" content="en_NG">
-<meta property="og:image:alt" content="Nahl — an AI-powered study companion for university students">
-<meta name="twitter:title" content="Nahl – AI Study App for University Students">
-<meta name="twitter:description" content="Turn lecture PDFs into flashcards, practise with mock tests and build consistent study habits.">
-<meta name="twitter:image" content="https://nahlthebee.online/preview.png">
+  <meta name="description" content="Study smarter with Nahl, an AI-powered study companion for university students. Turn lecture PDFs into flashcards, practise with mock tests and build consistent study habits.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Nahl">
+  <meta property="og:site_name" content="Nahl">
+  <meta property="og:locale" content="en_NG">
+  <meta property="og:image:alt" content="Nahl — an AI-powered study companion for university students">
+  <meta name="twitter:title" content="Nahl – AI Study App for University Students">
+  <meta name="twitter:description" content="Turn lecture PDFs into flashcards, practise with mock tests and build consistent study habits.">
+  <meta name="twitter:image" content="https://nahlthebee.online/preview.png">
 
-<!-- Structured data. Keep claims factual; do not add ratings, reviews or pricing unless verified. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://nahlthebee.online/#organization",
-      "name": "Nahl",
-      "url": "https://nahlthebee.online/",
-      "logo": "https://nahlthebee.online/logo.png"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://nahlthebee.online/#software",
-      "name": "Nahl",
-      "url": "https://nahlthebee.online/",
-      "description": "A study companion for university students with PDF-to-flashcard tools, mock tests and study planning.",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Android",
-      "publisher": {
-        "@id": "https://nahlthebee.online/#organization"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://nahlthebee.online/#website",
-      "url": "https://nahlthebee.online/",
-      "name": "Nahl",
-      "publisher": {
-        "@id": "https://nahlthebee.online/#organization"
+  <!-- Structured data. Keep claims factual; do not add ratings, reviews or pricing unless verified. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nahlthebee.online/#organization",
+        "name": "Nahl",
+        "url": "https://nahlthebee.online/",
+        "logo": "https://nahlthebee.online/logo.png"
       },
-      "inLanguage": "en"
-    }
-  ]
-}
-</script>
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://nahlthebee.online/#software",
+        "name": "Nahl",
+        "url": "https://nahlthebee.online/",
+        "description": "A study companion for university students with PDF-to-flashcard tools, mock tests and study planning.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Android, iOS",
+        "publisher": {
+          "@id": "https://nahlthebee.online/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://nahlthebee.online/#website",
+        "url": "https://nahlthebee.online/",
+        "name": "Nahl",
+        "publisher": {
+          "@id": "https://nahlthebee.online/#organization"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
   <meta property="og:url" content="https://nahlthebee.online/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.png" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/nahl-mark.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/nahl-mark.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -712,6 +712,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 7px;
       min-height: 44px;
       padding: 10px 4px;
       font-size: 15.5px;
@@ -1356,7 +1357,6 @@
       .game-grid {
         grid-template-columns: 1.25fr 1fr;
       }
-
     }
 
     /* ============================================================
@@ -1884,7 +1884,7 @@
 
     .final-copy p {
       color: #C9C0B0;
-      max-width: 40ch;
+      max-width: 42ch;
       font-size: 16.5px;
     }
 
@@ -1892,8 +1892,17 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       margin-top: 4px;
+    }
+
+    .final-ctas .btn-quiet {
+      color: #FFF9EC;
+      text-decoration-color: rgba(255, 249, 236, .35);
+    }
+
+    .final-ctas .btn-quiet:hover {
+      text-decoration-color: var(--honey);
     }
 
     .mascot-wrap {
@@ -2026,7 +2035,7 @@
     }
 
     /* ============================================================
-       MODALS
+       WAITLIST MODAL
        ============================================================ */
     .modal-overlay {
       position: fixed;
@@ -2103,70 +2112,56 @@
     .modal .msub {
       font-size: 14.5px;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .modal .btn {
       width: 100%;
     }
 
-    .install-guide {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 4px 0 18px;
+    .platform-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .install-step {
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--paper);
+    .platform-pill {
+      position: relative;
+      cursor: pointer;
     }
 
-    .step-icon {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
+    .platform-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .platform-pill span {
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      background: var(--honey-soft);
-      color: var(--amber-text);
-      font-size: 13px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      margin-top: 1px;
-    }
-
-    .install-step h4 {
-      font-size: 14.5px;
-      font-family: var(--font-body);
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .install-step p {
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--paper);
+      border: 1px solid var(--line-2);
       font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .fallback-download {
+      font-weight: 600;
+      color: var(--ink-2);
       text-align: center;
-      font-size: 13.5px;
-      color: var(--muted);
+      transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
     }
 
-    .fallback-download a {
-      color: var(--amber-text);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .platform-pill input:checked + span {
+      background: var(--honey-soft);
+      border-color: var(--amber);
+      color: var(--ink);
+    }
+
+    .platform-pill input:focus-visible + span {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
     }
 
     @media (min-width: 640px) {
@@ -2250,10 +2245,10 @@
       </div>
 
       <div class="nav-actions">
-        <button type="button" class="quiet" onclick="openModal()">Get launch news</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="startDownload()">Download the beta</button>
+        <button type="button" class="quiet" onclick="openModal('iPhone (iOS)')">iPhone waitlist</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">Join early access</button>
         <button type="button" class="btn btn-primary btn-sm nav-mobile-cta"
-          onclick="startDownload()">Download</button>
+          onclick="openModal()">Join waitlist</button>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"
           aria-controls="mobileNav">
           <span></span>
@@ -2267,7 +2262,7 @@
         <a href="#features">Features</a>
         <a href="#reviews">Reviews</a>
         <a href="#feedback">Leave feedback</a>
-        <button type="button" class="btn btn-primary" onclick="startDownload()">Download the beta</button>
+        <button type="button" class="btn btn-primary" onclick="openModal()">Join the waitlist</button>
       </div>
     </div>
   </header>
@@ -2278,7 +2273,6 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="status enter"><span class="pulse" aria-hidden="true"></span>Android beta is open</p>
 
           <h1 class="enter enter-2"><span class="lead-line">Stop cramming.</span>
             <span class="main-line">Start earning XP.</span></h1>
@@ -2287,11 +2281,11 @@
             and every session into something that counts.</p>
 
           <div class="hero-ctas enter enter-3">
-            <button type="button" class="btn btn-primary" onclick="startDownload()">Download the beta</button>
-            <button type="button" class="btn-quiet" onclick="openModal()">Get launch news</button>
+            <button type="button" class="btn btn-primary" onclick="openModal()">Join the waitlist</button>
+            <button type="button" class="btn-quiet" onclick="openModal('iPhone (iOS)')">Using an iPhone? Get notified</button>
           </div>
 
-          <p class="hero-note enter enter-3">No card, no store account.</p>
+          <p class="hero-note enter enter-3">Built for Android &amp; iPhone (iOS). No spam one email when your invite is ready.</p>
 
           <div class="hero-facts enter enter-4">
             <div>
@@ -2449,7 +2443,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="how">
+    <section class="how" id="how">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <h2>Three steps, then it runs itself.</h2>
@@ -2459,8 +2453,8 @@
         <div class="steps">
           <div class="step" data-reveal style="--d:0ms">
             <span class="num">01</span>
-            <h3>Install the beta</h3>
-            <p>Grab the APK below and open it on your phone.</p>
+            <h3>Join early access</h3>
+            <p>Drop your email for iPhone or Android and get your invite as soon as the release opens.</p>
           </div>
           <div class="step" data-reveal style="--d:40ms">
             <span class="num">02</span>
@@ -2615,9 +2609,10 @@
         <div class="final-panel" data-reveal="scale">
           <div class="final-copy">
             <h2>Your next exam is closer than you think.</h2>
-            <p>Free while we test. Android 8 and up.</p>
+            <p>Built for iPhone (iOS) and Android. Join the waitlist to get notified the day we launch.</p>
             <div class="final-ctas">
-              <button type="button" class="btn btn-primary" onclick="startDownload()">Download the beta</button>
+              <button type="button" class="btn btn-primary" onclick="openModal()">Join the waitlist</button>
+              <button type="button" class="btn-quiet" onclick="openModal('iPhone (iOS)')">Notify me on iPhone</button>
             </div>
           </div>
           <div class="mascot-wrap">
@@ -2644,7 +2639,8 @@
           <h3>Product</h3>
           <a href="#features">Features</a>
           <a href="#reviews">Reviews</a>
-          <button type="button" onclick="startDownload()">Download</button>
+          <button type="button" onclick="openModal()">Join waitlist</button>
+          <button type="button" onclick="openModal('iPhone (iOS)')">iPhone (iOS) waitlist</button>
         </div>
 
         <div class="foot-col">
@@ -2663,7 +2659,7 @@
 
       <div class="foot-bottom">
         <span>© 2026 Nahl. All rights reserved.</span>
-        <span>Android beta 0.5</span>
+        <span>Android &amp; iOS</span>
       </div>
     </div>
   </footer>
@@ -2673,52 +2669,31 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="waitlistTitle">
       <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
       <h3 id="waitlistTitle">Get launch news</h3>
-      <p class="msub">One email when the iOS build or public launch is ready. Nothing else.</p>
+      <p class="msub" id="waitlistSub">One email when Nahl is ready for iPhone or Android. Nothing else.</p>
+
+      <div class="field">
+        <label>Your device</label>
+        <div class="platform-pills" role="radiogroup" aria-label="Select your device">
+          <label class="platform-pill">
+            <input type="radio" name="platform" value="iPhone (iOS)" checked>
+            <span>iPhone (iOS)</span>
+          </label>
+          <label class="platform-pill">
+            <input type="radio" name="platform" value="Android">
+            <span>Android</span>
+          </label>
+          <label class="platform-pill">
+            <input type="radio" name="platform" value="Both">
+            <span>Both</span>
+          </label>
+        </div>
+      </div>
 
       <div class="field">
         <label for="waitlistEmail">Email address</label>
         <input type="email" id="waitlistEmail" placeholder="you@university.edu" autocomplete="email" required>
       </div>
       <button type="button" class="btn btn-primary modal-btn" onclick="submitWaitlist()">Notify me</button>
-    </div>
-  </div>
-
-  <!-- DOWNLOAD MODAL -->
-  <div class="modal-overlay" id="downloadModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle">
-      <button type="button" class="modal-close" onclick="closeDownloadModal()" aria-label="Close">✕</button>
-      <h3 id="downloadTitle">Download started</h3>
-      <p class="msub" id="downloadStatus">Your download will begin in a moment.</p>
-
-      <div class="install-guide">
-        <div class="install-step">
-          <div class="step-icon" aria-hidden="true">1</div>
-          <div>
-            <h4>Open the downloaded file</h4>
-            <p>Tap <b>Nahl_Final_Beta.apk</b> in your browser downloads or notification shade.</p>
-          </div>
-        </div>
-        <div class="install-step">
-          <div class="step-icon" aria-hidden="true">2</div>
-          <div>
-            <h4>Allow the install</h4>
-            <p>Android will ask you to allow installs from this source. That is normal for a beta app.</p>
-          </div>
-        </div>
-        <div class="install-step">
-          <div class="step-icon" aria-hidden="true">3</div>
-          <div>
-            <h4>Install and start</h4>
-            <p>Tap <b>Install</b> and open Nahl.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="fallback-download">
-        <p style="margin-bottom:10px;">Android only for now.</p>
-        Didn't start? <a href="Nahl_Final_Beta.apk" target="_blank" rel="noopener"
-          onclick="logDownload('manual')">Download it directly</a>.
-      </div>
     </div>
   </div>
 
@@ -2846,16 +2821,31 @@
       });
     })();
 
-    /* ---------- modals ---------- */
+    /* ---------- waitlist modal ---------- */
     function lockScroll(on) {
       document.body.style.overflow = on ? 'hidden' : '';
     }
 
     var waitlistTrigger = null;
 
-    function openModal() {
+    function openModal(preferredPlatform) {
       waitlistTrigger = document.activeElement;
-      closeDownloadModal();
+
+      var titleEl = document.getElementById('waitlistTitle');
+      var subEl = document.getElementById('waitlistSub');
+
+      if (preferredPlatform === 'iPhone (iOS)') {
+        if (titleEl) titleEl.innerText = 'Get Nahl on iPhone';
+        if (subEl) subEl.innerText = 'One email as soon as the iOS version is ready. Nothing else.';
+      } else {
+        if (titleEl) titleEl.innerText = 'Get launch news';
+        if (subEl) subEl.innerText = 'One email when Nahl is ready for iPhone or Android. Nothing else.';
+      }
+
+      var targetValue = preferredPlatform || 'iPhone (iOS)';
+      var radio = document.querySelector('input[name="platform"][value="' + targetValue + '"]');
+      if (radio) radio.checked = true;
+
       document.getElementById('modal').classList.add('open');
       lockScroll(true);
       setTimeout(function () {
@@ -2871,32 +2861,14 @@
       waitlistTrigger = null;
     }
 
-    var downloadTrigger = null;
-
-    function closeDownloadModal() {
-      var m = document.getElementById('downloadModal');
-      if (!m.classList.contains('open')) return;
-      m.classList.remove('open');
-      lockScroll(false);
-      if (downloadTrigger && downloadTrigger.focus) downloadTrigger.focus();
-      downloadTrigger = null;
-      setTimeout(function () {
-        document.getElementById('downloadStatus').innerText = 'Your download will begin in a moment.';
-      }, 350);
-    }
-
-    document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
-      overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) {
-          overlay.id === 'modal' ? closeModal() : closeDownloadModal();
-        }
-      });
+    document.getElementById('modal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
     });
 
     window.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      if (document.getElementById('modal').classList.contains('open')) return closeModal();
-      if (document.getElementById('downloadModal').classList.contains('open')) closeDownloadModal();
+      if (e.key === 'Escape' && document.getElementById('modal').classList.contains('open')) {
+        closeModal();
+      }
     });
 
     // keep Tab inside the open dialog
@@ -2925,6 +2897,8 @@
       var input = document.getElementById('waitlistEmail');
       var email = input.value.trim();
       var btn = document.querySelector('.modal-btn');
+      var platformEl = document.querySelector('input[name="platform"]:checked');
+      var platform = platformEl ? platformEl.value : 'iPhone (iOS)';
 
       if (!email) { input.focus(); return; }
 
@@ -2933,7 +2907,7 @@
 
       fetch(API_URL, {
         method: 'POST',
-        body: JSON.stringify({ type: 'waitlist', email: email }),
+        body: JSON.stringify({ type: 'waitlist', email: email, platform: platform }),
         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
       })
         .then(function (res) { return res.json(); })
@@ -3055,44 +3029,6 @@
         .catch(function (e) {
           console.error('Could not load reviews, keeping the empty state.', e);
         });
-    }
-
-    /* ---------- download ---------- */
-    var APK = 'Nahl_Final_Beta.apk';
-
-    function logDownload(source) {
-      try {
-        fetch(API_URL, {
-          method: 'POST',
-          keepalive: true,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            type: 'download',
-            source: source,
-            version: '0.5',
-            returning: !!localStorage.getItem('nahl_dl'),
-            ua: navigator.userAgent
-          })
-        }).catch(function () { });
-        localStorage.setItem('nahl_dl', '1');
-      } catch (e) { }
-    }
-
-    function startDownload() {
-      downloadTrigger = document.activeElement;
-      document.getElementById('downloadModal').classList.add('open');
-      lockScroll(true);
-
-      setTimeout(function () {
-        var link = document.createElement('a');
-        link.href = APK;
-        link.download = APK;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        logDownload('auto');
-        document.getElementById('downloadStatus').innerText = 'Install it in three steps:';
-      }, 1200);
     }
 
     document.addEventListener('DOMContentLoaded', loadReviews);
